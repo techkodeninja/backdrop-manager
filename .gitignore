@@ -1,0 +1,7 @@
+node_modules
+vendor
+
+# Built by `npm run build`.
+/backdrop-manager/
+backdrop-manager-*.zip
+.DS_Store
