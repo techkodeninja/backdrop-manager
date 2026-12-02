@@ -2,10 +2,10 @@
 /**
  * Backdrop Manager catalog component.
  *
- * A "Catalog" submenu page under the Backdrop Manager menu: every
- * Backdrop plugin Benjamin ships, with the latest release
- * version from GitHub, what is installed on this site, and one button
- * per item — Install, Update, or Activate.
+ * The top-level "Backdrop Manager" admin menu, opening straight onto
+ * the catalog: every Backdrop plugin Benjamin ships, with the latest
+ * release version from GitHub, what is installed on this site, and one
+ * button per item — Install, Update, or Activate.
  *
  * The list is curated here, not fetched from anywhere: a filterable
  * array, so it can be extended later without touching this file. The
@@ -38,7 +38,7 @@ use Backdrop\Contracts\Bootable;
 class Component implements Bootable {
 
 	/**
-	 * Catalog page hook suffix.
+	 * Top-level menu hook suffix.
 	 *
 	 * @since  0.1.0
 	 * @access public
@@ -60,18 +60,18 @@ class Component implements Bootable {
 	protected $expected_slug = '';
 
 	/**
-	 * Sets up the catalog page.
+	 * Sets up the Backdrop Manager menu and the catalog page.
 	 *
 	 * @since  0.1.0
 	 * @access public
 	 * @return void
 	 */
 	public function boot(): void {
-		add_action( 'admin_menu', [ $this, 'admin_menu' ], 10 );
+		add_action( 'admin_menu', [ $this, 'admin_menu' ], 9 );
 	}
 
 	/**
-	 * Adds the catalog submenu page.
+	 * Adds the top-level menu, opening straight onto the catalog.
 	 *
 	 * @since  0.1.0
 	 * @access public
@@ -79,13 +79,16 @@ class Component implements Bootable {
 	 */
 	public function admin_menu(): void {
 
-		$this->catalog_hook = add_submenu_page(
-			'backdrop-manager',
-			esc_html__( 'Catalog', 'backdrop-manager' ),
-			esc_html__( 'Catalog', 'backdrop-manager' ),
+		// The top-level page is the catalog. Other Backdrop plugins
+		// will nest their own screens under this menu later with
+		// add_submenu_page( 'backdrop-manager', ... ).
+		$this->catalog_hook = add_menu_page(
+			esc_html__( 'Backdrop Manager', 'backdrop-manager' ),
+			esc_html__( 'Backdrop Manager', 'backdrop-manager' ),
 			'manage_options',
-			'backdrop-manager-catalog',
-			[ $this, 'catalog_page' ]
+			'backdrop-manager',
+			[ $this, 'catalog_page' ],
+			'dashicons-networking'
 		);
 
 		// Install, update, and activate run here, before the page
@@ -134,7 +137,7 @@ class Component implements Bootable {
 				'name'        => 'Backdrop Manager',
 				'type'        => 'plugin',
 				'repo'        => 'techkodeninja/backdrop-manager',
-				'description' => 'The home for your Backdrop plugins — overview and catalog.',
+				'description' => 'The home for your Backdrop plugins — the catalog.',
 			],
 		];
 
@@ -166,7 +169,7 @@ class Component implements Bootable {
 
 		?>
 		<div class="wrap">
-			<h1><?php esc_html_e( 'Catalog', 'backdrop-manager' ); ?></h1>
+			<h1><?php esc_html_e( 'Backdrop Manager', 'backdrop-manager' ); ?></h1>
 
 			<p><?php esc_html_e( 'Every Backdrop plugin, ready to install. The latest version comes from the latest GitHub release of each repo.', 'backdrop-manager' ); ?></p>
 
@@ -270,7 +273,7 @@ class Component implements Bootable {
 
 		if ( $installed['installed'] && '' !== $installed['version'] && version_compare( $release['version'], $installed['version'], '>' ) ) {
 			$url = wp_nonce_url(
-				admin_url( 'admin.php?page=backdrop-manager-catalog&bm_action=update&item=' . $slug ),
+				admin_url( 'admin.php?page=backdrop-manager&bm_action=update&item=' . $slug ),
 				'backdrop_manager_catalog_update_' . $slug
 			);
 
@@ -291,7 +294,7 @@ class Component implements Bootable {
 			}
 
 			$url = wp_nonce_url(
-				admin_url( 'admin.php?page=backdrop-manager-catalog&bm_action=activate&item=' . $slug ),
+				admin_url( 'admin.php?page=backdrop-manager&bm_action=activate&item=' . $slug ),
 				'backdrop_manager_catalog_activate_' . $slug
 			);
 
@@ -305,7 +308,7 @@ class Component implements Bootable {
 		}
 
 		$url = wp_nonce_url(
-			admin_url( 'admin.php?page=backdrop-manager-catalog&bm_action=install&item=' . $slug ),
+			admin_url( 'admin.php?page=backdrop-manager&bm_action=install&item=' . $slug ),
 			'backdrop_manager_catalog_install_' . $slug
 		);
 
@@ -385,7 +388,7 @@ class Component implements Bootable {
 			}
 		}
 
-		wp_safe_redirect( add_query_arg( 'bm_notice', $notice, admin_url( 'admin.php?page=backdrop-manager-catalog' ) ) );
+		wp_safe_redirect( add_query_arg( 'bm_notice', $notice, admin_url( 'admin.php?page=backdrop-manager' ) ) );
 		exit;
 	}
 

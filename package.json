@@ -1,1 +1,23 @@
-{"author":"Benjamin Lu","bugs":{"url":"https://github.com/techkodeninja/backdrop-manager/issues"},"description":"The home for your Backdrop plugins — one admin menu with an overview of every Backdrop plugin on the site.","engines":{"node":"^20.19.0 || >=22.12.0"},"homepage":"https://luthemes.com","license":"GPL-2.0-or-later","name":"backdrop-manager","private":true,"repository":{"type":"git","url":"git+https://github.com/techkodeninja/backdrop-manager.git"},"scripts":{"build":"composer install --no-dev --optimize-autoloader && npm run export","export":"node export-plugin.js"},"version":"0.1.0"}
+{
+  "author": "Benjamin Lu",
+  "bugs": {
+    "url": "https://github.com/techkodeninja/backdrop-manager/issues"
+  },
+  "description": "The home for your Backdrop plugins — one admin menu with a catalog to install them.",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "homepage": "https://luthemes.com",
+  "license": "GPL-2.0-or-later",
+  "name": "backdrop-manager",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/techkodeninja/backdrop-manager.git"
+  },
+  "scripts": {
+    "build": "composer install --no-dev --optimize-autoloader && npm run export",
+    "export": "node export-plugin.js"
+  },
+  "version": "0.1.0"
+}
