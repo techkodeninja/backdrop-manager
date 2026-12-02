@@ -3,7 +3,7 @@
  * Backdrop Manager catalog component.
  *
  * A "Catalog" submenu page under the Backdrop Manager menu: every
- * Backdrop plugin and theme Benjamin ships, with the latest release
+ * Backdrop plugin Benjamin ships, with the latest release
  * version from GitHub, what is installed on this site, and one button
  * per item — Install, Update, or Activate.
  *
@@ -12,8 +12,8 @@
  * release versions come from the GitHub API and are cached for 12
  * hours, so the page does not hit GitHub on every load.
  *
- * Installs and updates use WordPress's own Plugin_Upgrader and
- * Theme_Upgrader with the release zip. A GitHub archive zip unpacks
+ * Installs and updates use WordPress's own Plugin_Upgrader with the
+ * release zip. A GitHub archive zip unpacks
  * to a `{repo}-{tag}` folder, so the `upgrader_source_selection`
  * filter renames it to the item slug first — the same fix the Update
  * Manager client uses.
@@ -94,7 +94,7 @@ class Component implements Bootable {
 	}
 
 	/**
-	 * The catalog: every Backdrop plugin and theme available to install.
+	 * The catalog: every Backdrop plugin available to install.
 	 *
 	 * Keyed by slug (the folder the item installs into, which is the
 	 * repo name for every item). Filterable, so the list can grow
@@ -136,34 +136,6 @@ class Component implements Bootable {
 				'repo'        => 'techkodeninja/backdrop-manager',
 				'description' => 'The home for your Backdrop plugins — overview and catalog.',
 			],
-			'beyond-expectations'       => [
-				'slug'        => 'beyond-expectations',
-				'name'        => 'Beyond Expectations',
-				'type'        => 'theme',
-				'repo'        => 'luthemes/beyond-expectations',
-				'description' => 'The flagship ClassicPress theme.',
-			],
-			'amicable'                  => [
-				'slug'        => 'amicable',
-				'name'        => 'Amicable',
-				'type'        => 'theme',
-				'repo'        => 'luthemes/amicable',
-				'description' => 'A friendly ClassicPress theme.',
-			],
-			'momentum'                  => [
-				'slug'        => 'momentum',
-				'name'        => 'Momentum',
-				'type'        => 'theme',
-				'repo'        => 'backdrop-dev/momentum',
-				'description' => 'A starter theme for building Backdrop themes.',
-			],
-			'workfolio'                 => [
-				'slug'        => 'workfolio',
-				'name'        => 'Workfolio',
-				'type'        => 'theme',
-				'repo'        => 'techkodeninja/workfolio',
-				'description' => 'A personal site theme.',
-			],
 		];
 
 		/**
@@ -196,13 +168,12 @@ class Component implements Bootable {
 		<div class="wrap">
 			<h1><?php esc_html_e( 'Catalog', 'backdrop-manager' ); ?></h1>
 
-			<p><?php esc_html_e( 'Every Backdrop plugin and theme, ready to install. The latest version comes from the latest GitHub release of each repo.', 'backdrop-manager' ); ?></p>
+			<p><?php esc_html_e( 'Every Backdrop plugin, ready to install. The latest version comes from the latest GitHub release of each repo.', 'backdrop-manager' ); ?></p>
 
 			<table class="widefat striped">
 				<thead>
 					<tr>
 						<th scope="col"><?php esc_html_e( 'Item', 'backdrop-manager' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'Type', 'backdrop-manager' ); ?></th>
 						<th scope="col"><?php esc_html_e( 'Latest', 'backdrop-manager' ); ?></th>
 						<th scope="col"><?php esc_html_e( 'Installed', 'backdrop-manager' ); ?></th>
 						<th scope="col"><?php esc_html_e( 'Status', 'backdrop-manager' ); ?></th>
@@ -227,15 +198,6 @@ class Component implements Bootable {
 								</strong>
 								<br>
 								<span class="description"><?php echo esc_html( $item['description'] ); ?></span>
-							</td>
-							<td>
-								<?php
-								if ( 'theme' === $item['type'] ) {
-									esc_html_e( 'Theme', 'backdrop-manager' );
-								} else {
-									esc_html_e( 'Plugin', 'backdrop-manager' );
-								}
-								?>
 							</td>
 							<td>
 								<?php
@@ -587,37 +549,14 @@ class Component implements Bootable {
 	 * Finds what version of a catalog item is installed, if any.
 	 *
 	 * Plugins are found by folder name (any main file inside a folder
-	 * named after the slug counts); themes by stylesheet.
+	 * named after the slug counts).
 	 *
 	 * @since  0.1.0
 	 * @access protected
 	 * @param  array $item The catalog item.
-	 * @return array installed, version, active, and file (plugins)
-	 *               keys.
+	 * @return array installed, version, active, and file keys.
 	 */
 	protected function installed_status( $item ): array {
-
-		if ( 'theme' === $item['type'] ) {
-			$themes = wp_get_themes();
-
-			if ( ! isset( $themes[ $item['slug'] ] ) ) {
-				return [
-					'installed' => false,
-					'version'   => '',
-					'active'    => false,
-					'file'      => '',
-				];
-			}
-
-			$theme = $themes[ $item['slug'] ];
-
-			return [
-				'installed' => true,
-				'version'   => (string) $theme->get( 'Version' ),
-				'active'    => get_stylesheet() === $item['slug'],
-				'file'      => '',
-			];
-		}
 
 		if ( ! function_exists( 'get_plugins' ) ) {
 			require_once ABSPATH . 'wp-admin/includes/plugin.php';
@@ -649,25 +588,12 @@ class Component implements Bootable {
 	/**
 	 * Activates an installed catalog item.
 	 *
-	 * Plugins use the standard activation; themes switch to the item
-	 * with switch_theme().
-	 *
 	 * @since  0.1.0
 	 * @access protected
 	 * @param  array $item The catalog item.
 	 * @return bool True when the item ends up active.
 	 */
 	protected function activate_item( $item ): bool {
-
-		if ( 'theme' === $item['type'] ) {
-			if ( ! current_user_can( 'switch_themes' ) ) {
-				return false;
-			}
-
-			switch_theme( $item['slug'] );
-
-			return get_stylesheet() === $item['slug'];
-		}
 
 		if ( ! current_user_can( 'activate_plugins' ) ) {
 			return false;
@@ -702,7 +628,7 @@ class Component implements Bootable {
 	 */
 	protected function install_item( $item, $release ): bool {
 
-		if ( ! $this->can_install( $item ) ) {
+		if ( ! $this->can_install() ) {
 			return false;
 		}
 
@@ -713,13 +639,8 @@ class Component implements Bootable {
 		$this->expected_slug = $item['slug'];
 		add_filter( 'upgrader_source_selection', [ $this, 'fix_source_folder' ], 10, 4 );
 
-		if ( 'theme' === $item['type'] ) {
-			$upgrader = new \Theme_Upgrader( $skin );
-			$result   = $upgrader->install( $release['package'] );
-		} else {
-			$upgrader = new \Plugin_Upgrader( $skin );
-			$result   = $upgrader->install( $release['package'] );
-		}
+		$upgrader = new \Plugin_Upgrader( $skin );
+		$result   = $upgrader->install( $release['package'] );
 
 		remove_filter( 'upgrader_source_selection', [ $this, 'fix_source_folder' ], 10 );
 		$this->expected_slug = '';
@@ -749,7 +670,7 @@ class Component implements Bootable {
 	 */
 	protected function update_item( $item, $release ): bool {
 
-		if ( ! $this->can_install( $item ) ) {
+		if ( ! $this->can_install() ) {
 			return false;
 		}
 
@@ -761,26 +682,15 @@ class Component implements Bootable {
 
 		$this->require_upgrader();
 
-		if ( 'theme' === $item['type'] ) {
-			$transient = 'update_themes';
-			$key       = $item['slug'];
-			$entry     = (object) [
-				'theme'       => $item['slug'],
-				'new_version' => $release['version'],
-				'package'     => $release['package'],
-				'url'         => $release['url'],
-			];
-		} else {
-			$transient = 'update_plugins';
-			$key       = $status['file'];
-			$entry     = (object) [
-				'slug'        => $item['slug'],
-				'plugin'      => $status['file'],
-				'new_version' => $release['version'],
-				'package'     => $release['package'],
-				'url'         => $release['url'],
-			];
-		}
+		$transient = 'update_plugins';
+		$key       = $status['file'];
+		$entry     = (object) [
+			'slug'        => $item['slug'],
+			'plugin'      => $status['file'],
+			'new_version' => $release['version'],
+			'package'     => $release['package'],
+			'url'         => $release['url'],
+		];
 
 		$original = get_site_transient( $transient );
 
@@ -798,13 +708,8 @@ class Component implements Bootable {
 		$this->expected_slug = $item['slug'];
 		add_filter( 'upgrader_source_selection', [ $this, 'fix_source_folder' ], 10, 4 );
 
-		if ( 'theme' === $item['type'] ) {
-			$upgrader = new \Theme_Upgrader( $skin );
-			$result   = $upgrader->upgrade( $item['slug'] );
-		} else {
-			$upgrader = new \Plugin_Upgrader( $skin );
-			$result   = $upgrader->upgrade( $status['file'] );
-		}
+		$upgrader = new \Plugin_Upgrader( $skin );
+		$result   = $upgrader->upgrade( $status['file'] );
 
 		remove_filter( 'upgrader_source_selection', [ $this, 'fix_source_folder' ], 10 );
 		$this->expected_slug = '';
@@ -827,15 +732,14 @@ class Component implements Bootable {
 	}
 
 	/**
-	 * Whether the current user may install this kind of item.
+	 * Whether the current user may install plugins.
 	 *
 	 * @since  0.1.0
 	 * @access protected
-	 * @param  array $item The catalog item.
 	 * @return bool
 	 */
-	protected function can_install( $item ): bool {
-		return current_user_can( 'theme' === $item['type'] ? 'install_themes' : 'install_plugins' );
+	protected function can_install(): bool {
+		return current_user_can( 'install_plugins' );
 	}
 
 	/**
@@ -928,7 +832,7 @@ class Component implements Bootable {
 
 		return new \WP_Error(
 			'backdrop_manager_rename_failed',
-			__( 'Could not rename the update folder to match the theme or plugin slug.', 'backdrop-manager' )
+			__( 'Could not rename the update folder to match the plugin slug.', 'backdrop-manager' )
 		);
 	}
 }

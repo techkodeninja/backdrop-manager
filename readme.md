@@ -1,6 +1,6 @@
 # Backdrop Manager
 
-The home for your Backdrop plugins. One top-level admin menu — **Backdrop Manager** — with an overview page listing every Backdrop plugin installed on the site: name, version, and whether it is active. And a **Catalog** page listing every Backdrop plugin and theme, ready to install.
+The home for your Backdrop plugins. One top-level admin menu — **Backdrop Manager** — with an overview page listing every Backdrop plugin installed on the site: name, version, and whether it is active. And a **Catalog** page listing every Backdrop plugin, ready to install.
 
 The overview list is found, not written by hand: any installed plugin whose Name starts with "Backdrop" shows up. That includes this plugin itself. Nothing else is listed, and nothing on the page changes any plugin.
 
@@ -18,11 +18,11 @@ One table, three columns: Plugin, Version, Status (Active or Inactive), sorted b
 
 ## The catalog page
 
-The Catalog lists every Backdrop plugin and theme — Backdrop Custom Portfolio, Update Manager, Post Type Manager, Manager itself, and the Beyond Expectations, Amicable, Momentum, and Workfolio themes — with the latest release version from each repo's latest GitHub release, what version (if any) is installed here, and one button per item:
+The Catalog lists every Backdrop plugin — Backdrop Custom Portfolio, Update Manager, Post Type Manager, and Manager itself — with the latest release version from each repo's latest GitHub release, what version (if any) is installed here, and one button per item:
 
 - **Install** — not installed yet, and the repo has a release. Installs the release zip. It does not activate afterwards; the list then shows an Activate button instead.
 - **Update** — installed, and the repo has a newer release. Replaces the installed copy with the release zip.
-- **Activate** — installed but inactive. Plugins activate; themes switch to the item.
+- **Activate** — installed but inactive.
 - **Active** — installed, active, and up to date. No button.
 - No button and "No release yet" — the repo has no GitHub release.
 
