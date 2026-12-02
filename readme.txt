@@ -8,13 +8,15 @@ Stable tag:        0.1.0
 License:           GPLv2 or later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
-The home for your Backdrop plugins. One admin menu with an overview of every Backdrop plugin on the site.
+The home for your Backdrop plugins. One admin menu with an overview of every Backdrop plugin on the site and a catalog to install them.
 
 == Description ==
 
 Backdrop Manager is the home for your Backdrop plugins. It adds one top-level admin menu — Backdrop Manager — with an overview page listing every Backdrop plugin installed on the site: name, version, and whether it is active.
 
 The list is found, not written by hand: any installed plugin whose Name starts with "Backdrop" shows up, including this plugin itself. Nothing else is listed, and nothing on the page changes any plugin. There is no settings page and no content to manage. It runs on the Backdrop framework 2.0, bundled with the plugin and shared with the active theme when one is present.
+
+The Catalog page lists every Backdrop plugin and theme — Backdrop Custom Portfolio, Update Manager, Post Type Manager, Manager itself, and the Beyond Expectations, Amicable, Momentum, and Workfolio themes — with the latest release version from each repo's latest GitHub release, what version (if any) is installed here, and one button per item: Install, Update, or Activate. Release versions are cached for 12 hours.
 
 Other Backdrop plugins will nest their own admin screens under this menu later. They are not wired in yet: this version adds no submenu for any other plugin and changes no other plugin's code.
 
@@ -40,4 +42,5 @@ Because its Name starts with "Backdrop", like every other plugin in the suite. T
 
 = 0.1.0 =
 * Initial release. One top-level "Backdrop Manager" admin menu with an overview page listing every Backdrop plugin installed on the site (name, version, active or inactive). Runs on the Backdrop framework 2.0.
-* No other plugin is wired in yet: the menu and overview are this plugin's only screens. Other Backdrop plugins will nest under it later, using the contract in the readme.
+* A Catalog page listing every Backdrop plugin and theme with its latest GitHub release, installed version, and one button per item: Install, Update, or Activate. Release versions are cached for 12 hours.
+* No other plugin is wired in yet: the menu, overview, and catalog are this plugin's only screens. Other Backdrop plugins will nest under it later, using the contract in the readme.

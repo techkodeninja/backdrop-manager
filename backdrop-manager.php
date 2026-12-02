@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Backdrop Manager
  * Plugin URI:        https://github.com/techkodeninja/backdrop-manager
- * Description:       The home for your Backdrop plugins. One admin menu with an overview of every Backdrop plugin on the site; other Backdrop plugins will nest their own screens under it.
+ * Description:       The home for your Backdrop plugins. One admin menu with an overview of every Backdrop plugin on the site and a catalog to install them; other Backdrop plugins will nest their own screens under it.
  * Version:           0.1.0
  * Requires CP:       2.0
  * Requires PHP:      7.4
@@ -88,6 +88,7 @@ function backdrop_manager_bootstrap(): void {
 	// The overview page only exists in the admin.
 	if ( is_admin() ) {
 		$manager->provider( BackdropManager\Manager\Provider::class );
+		$manager->provider( BackdropManager\Catalog\Provider::class );
 	}
 
 	do_action( 'backdrop-manager/bootstrap', $manager );
